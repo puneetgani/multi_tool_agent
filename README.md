@@ -1,128 +1,72 @@
-# Voice-Assisted Patient Onboarding Agent
+# Multi-tool patient onboarding agent
 
-This project implements a voice-assisted AI agent for patient onboarding using the Google Agent Development Kit (ADK). The agent guides patients through the intake process using natural conversation, making the experience more accessible and user-friendly.
+[![Python](https://img.shields.io/badge/python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
+A Google ADK agent for a patient-onboarding conversation, with microphone capture and Google Cloud speech tools.
+
+## Overview
+
+`run_agent.py` starts `patient_onboarding_agent`. A `GOOGLE_API_KEY` is required for the Gemini / ADK side. Speech-to-text and text-to-speech go through `voice_services.py`, which uses the Google Cloud Speech-to-Text and Text-to-Speech client libraries (Application Default Credentials, or the equivalent Cloud credentials on your machine). PyAudio records a short microphone clip during the session.
+
+This is a compact ADK example, not a clinical product.
 
 ## Features
 
-- **Voice-assisted interaction**: Natural conversation flow for patient intake using Google's Speech-to-Text and Text-to-Speech APIs
-- **Comprehensive data collection**: Gathers all necessary patient information
-- **Specialized sub-agents**: Dedicated agents for medical history and insurance
-- **Data validation**: Validates patient information as it's collected
-- **Step-by-step guidance**: Walks patients through each section of the onboarding process
-- **HIPAA-aware design**: Built with privacy and compliance considerations
-- **Real-time voice processing**: Converts patient speech to text and agent responses to speech
+- Single-command launch via `python run_agent.py`
+- Patient-onboarding agent and tools (`patient_onboarding_agent.py`, `patient_tools.py`, `patient_schemas.py`)
+- Microphone recording with PyAudio
+- Google Cloud Speech-to-Text and Text-to-Speech helpers
 
-## Project Structure
+## Tech stack
 
-- `patient_schemas.py`: Data models for patient information
-- `patient_tools.py`: Tools for collecting and processing patient data
-- `patient_onboarding_agent.py`: Main agent implementation
-- `voice_services.py`: Integration with Google's Speech-to-Text and Text-to-Speech APIs
-- `run_agent.py`: Script to run the agent with voice interaction
-- `README.md`: Documentation
+Python, Google ADK, Pydantic, `python-dotenv`, PyAudio, `google-cloud-speech`, `google-cloud-texttospeech`. See `requirements.txt`.
 
-## Prerequisites
+## Project structure
 
-- Python 3.8+
-- Google ADK (Agent Development Kit)
-- Google Cloud account with Gemini API access
-- Google Cloud Speech-to-Text API enabled
-- Google Cloud Text-to-Speech API enabled
-- PyAudio (for microphone access)
-- A microphone and speakers/headphones
+```
+.
+├── run_agent.py
+├── patient_onboarding_agent.py
+├── patient_tools.py
+├── patient_schemas.py
+├── voice_services.py
+├── agent.py
+└── requirements.txt
+```
 
-## Installation
+## Setup
 
-1. Clone this repository:
-   ```
-   git clone https://github.com/yourusername/patient-onboarding-agent.git
-   cd patient-onboarding-agent
-   ```
+**Prerequisites:** Python 3, a Google AI / Gemini API key, and Google Cloud credentials that can call Speech-to-Text and Text-to-Speech (for example, Application Default Credentials). A microphone is needed for the recording helper. PyAudio may also need PortAudio installed on your system.
 
-2. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/puneetgani/multi_tool_agent.git
+cd multi_tool_agent
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt python-dotenv
+```
 
-3. Set up Google Cloud credentials:
-   ```
-   export GOOGLE_APPLICATION_CREDENTIALS="path/to/your/credentials.json"
-   ```
+Create a `.env` (do not commit it):
 
-4. Enable the required Google Cloud APIs:
-   - Navigate to the [Google Cloud Console](https://console.cloud.google.com/)
-   - Enable the Speech-to-Text API
-   - Enable the Text-to-Speech API
-   - Ensure your service account has access to these APIs
+```bash
+GOOGLE_API_KEY=your_google_api_key_here
+```
+
+Configure Cloud credentials separately (for example `gcloud auth application-default login`, or the `GOOGLE_APPLICATION_CREDENTIALS` path to a key file that you keep out of git).
 
 ## Usage
 
-Run the agent:
-
-```
+```bash
 python run_agent.py
 ```
 
-The script will:
-1. Start the patient onboarding agent
-2. Convert the initial greeting to speech and play it
-3. In demonstration mode, use a predefined patient input
-4. In live mode (when `demo_mode = False`), record audio from your microphone, transcribe it, and use it as patient input
-5. Process the patient input through the agent
-6. Convert the agent's response to speech and play it
+## Data & models
 
-In a production environment, you would enhance this with:
-- A continuous conversation loop for ongoing interaction
-- A user interface (web, mobile, or kiosk)
-- Secure database for storing patient information
-- Integration with your Electronic Health Record (EHR) system
-- More sophisticated audio handling (noise reduction, etc.)
+No patient datasets or model weights are included. You must supply `GOOGLE_API_KEY` and Cloud credentials. Audio recorded at runtime is local and is not part of this repository.
 
-## Extending the Agent
+## Disclaimer
 
-### Adding New Sections
-
-To add a new section to the onboarding process:
-
-1. Update the `PatientInformation` schema in `patient_schemas.py`
-2. Add validation logic in `validate_patient_section()` in `patient_tools.py`
-3. Update the onboarding flow in `get_next_onboarding_step()` in `patient_tools.py`
-4. Update the agent instructions in `patient_onboarding_agent.py`
-
-### Customizing for Your Healthcare Facility
-
-- Modify the agent instructions to match your facility's tone and requirements
-- Update the data schemas to collect facility-specific information
-- Integrate with your existing systems (appointment scheduling, EHR, etc.)
-
-## Real-World Implementation Considerations
-
-For a production deployment, you would need to:
-
-1. Enhance the speech-to-text and text-to-speech integration:
-   - Add noise reduction and voice activity detection
-   - Implement streaming for real-time transcription
-   - Support multiple languages and accents
-   - Optimize for medical terminology
-2. Set up secure database storage for patient information
-3. Implement HIPAA-compliant data handling and storage
-4. Create a user interface for patients to interact with
-5. Add authentication and session management
-6. Implement error handling and recovery mechanisms
-7. Set up monitoring and logging
-8. Conduct thorough testing with diverse patient populations
-9. Implement fallback mechanisms for speech recognition failures
-
-## License
-
-[Your License Here]
-
-## Acknowledgements
-
-- Google Agent Development Kit
-- [Other acknowledgements]
+This project is for education and demonstration only. It is **not** a medical device and is **not for clinical use**. It does not provide professional medical advice.
 
 
-## Data and models
-
-Data, models, credentials, and any patient or clinical records are not included in this repository.
+Created by [Puneet Gani](https://github.com/puneetgani).
